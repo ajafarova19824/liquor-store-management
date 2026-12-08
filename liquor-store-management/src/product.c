@@ -1,9 +1,13 @@
 #include <stdio.h>
 #include "product.h"
-#include "utils.h"
+// #include "utils.h"
 
-const char *category_to_string(enum Category category) {
+void category_to_string(Category category, char text[]) {
+    char names[][CATEGORY_COUNT][20] = {
+        "Whiskey", "Vodka", "Rum", "Tequila", "Wine", "Beer", "Gin", "Liqueur", "Other"};
+        strcpy(text, names[category]);
 
+    /*
     switch (category) {
         case WHISKEY:
             return "Whiskey";
@@ -35,9 +39,59 @@ const char *category_to_string(enum Category category) {
         default:
             return "Unknown";
     }
+    */
 }
 
+void field_name(Field field, char text[]) {
+    char names[][FIELD_COUNT][20] = {
+        "ID", "Name", "Category", "Price", "Alcohol %", "Volume (ml)", "Quantity", "Company", "Country", "Date", "Month", "Year"};
+        strcpy(text, names[field]);
 
+    /*
+    switch (field) {
+        case F_ID:
+            return "ID";
+
+        case F_NAME:
+            return "Name";
+
+        case F_CATEGORY:
+            return "Category";
+
+        case F_PRICE:
+            return "Price";
+
+        case F_ALCOHOL:
+            return "Alcohol %";
+
+        case F_VOLUME:
+            return "Volume (ml)";
+
+        case F_QUANTITY:
+            return "Quantity";
+
+        case F_COMPANY:
+            return "Company";
+
+        case F_COUNTRY:
+            return "Country";
+
+        case F_DATE:
+            return "Date";
+
+        case F_MONTH:
+            return "Month";
+
+        case F_YEAR:
+            return "Year";
+
+        default:
+            return "Unknown";
+    }
+    */
+}
+
+/*
 static int is_leap_year(int year) {
     return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
 }
@@ -98,3 +152,4 @@ void print_product(const struct Product *product) {
     printf("Expiry date: %02d/%02d/%04d\n", product->expiryDate.day,
            product->expiryDate.month, product->expiryDate.year);
 }
+*/
